@@ -1,4 +1,3 @@
-import re
 from io import BytesIO
 from flask import render_template, request, jsonify, redirect, abort, send_file
 from bibtex import references_to_bibtex
@@ -6,18 +5,26 @@ from entities.reference import ReferenceBuilder
 from db_helper import reset_db
 from config import app, test_env
 from repositories import reference_repository
+from reference_search import filter_references
 
 
 @app.route("/", methods=['GET', "POST"])
 def index():
-    url_pattern_to_match = "book|article|inproceedings"
-    match = re.search(url_pattern_to_match, request.url)
-    form_type = "book"
-    if match:
-        form_type = match.group()
-    book_refs = reference_repository.get_books()
-    book = ReferenceBuilder().build_reference(form_type)
-    return render_template("index.html", reference = book, refs = book_refs)
+    builder = ReferenceBuilder()
+    form_type = request.args.get("choice", "book")
+    if form_type not in builder.get_types():
+        form_type = "book"
+
+    query = request.args.get("q", "").strip()
+    references = reference_repository.get_books()
+    visible_refs = filter_references(references, query)
+
+    return render_template(
+        "index.html",
+        reference=builder.build_reference(form_type),
+        refs=visible_refs,
+        query=query,
+    )
 
 @app.route("/references/bibtex", methods=["GET"])
 def download_bibtex():
