@@ -3,7 +3,7 @@
     <h3>No references have been added yet</h3>
     {% else %}
       <form>
-        <div>
+        <div class="reference-list">
         {% for item in refs %}
             <input type="radio" name="id" value="{{ item.info.id }}" required>
                 {% for col in item.info.items() %}
@@ -11,7 +11,9 @@
                         <b>{{col[0]}}: </b> <i>{{col[1]}}</i>
                     {% endif %}
                 {% endfor %}
+                <br />
         {% endfor %}
+        <br />
         </div>
 
         <div class="edit-delete">
