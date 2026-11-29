@@ -1,6 +1,7 @@
 <div>
-  <h2>Add a source: {{reference.type}} </h1>
+  <h2>Add a source: {{reference.type}} </h2>
   <form action="/" class="selection" method="GET">
+    <input type="hidden" name="q" value="{{ query }}">
     <button type="submit" name="choice"  value="book">Book</button>
     <button type="submit" name="choice"  value="article">Article</button>
     <button type="submit" name="choice"  value="inproceedings">Inproceedings</button>

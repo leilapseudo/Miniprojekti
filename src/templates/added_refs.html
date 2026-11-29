@@ -1,6 +1,10 @@
 <div>
     {% if refs|length == 0 %}
-    <h3>No references has been added yet</h3>
+      {% if query %}
+        <h3>No references match your search.</h3>
+      {% else %}
+        <h3>No references has been added yet</h3>
+      {% endif %}
     {% else %}
       <form>
         <div class="reference-list">
