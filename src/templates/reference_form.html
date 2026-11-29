@@ -1,42 +1,46 @@
 <div>
-  <h1>Add a {{reference.type}} reference or something else</h1>
-  <form action="/" method="GET">
+  <h2>Add a reference: {{reference.type}} </h1>
+  <form action="/" class="selection" method="GET">
     <button type="submit" name="choice"  value="book">Book</button>
     <button type="submit" name="choice"  value="article">Article</button>
     <button type="submit" name="choice"  value="inproceedings">Inproceedings</button>
   </form>
 
-  <form method="post" action="/references">
+  <form method="post" class="reference-form" action="/references">
 
     <h3>Mandatory fields</h3>
-    {% for item in reference.fields["required"] %}
-        <div>
-            <label name="{{item}}" for="{{item}}">
+    <div class="input-grid">
+        {% for item in reference.fields["required"] %}
+            <label for="{{item}}">
                 {{item}}:
-                <input name="{{item}}" id="{{item}}" required>
             </label>
-        </div>
-    {% endfor %}
+            <input name="{{item}}" id="{{item}}" required>
+        {% endfor %}
+    </div>
 
-    <h3>Optional fields</h3>
-    {% for item in reference.fields["optional"] %}
-        <div>
-            <label name="{{item}}" for="{{item}}">
-                {{item}}:
+    <details>
+        <summary>Optional fields</summary>
+        <div class="input-grid">
+            {% for item in reference.fields["optional"] %}
+                <label for="{{item}}">
+                    {{item}}:
+                </label>
                 <input name="{{item}}" id="{{item}}">
-            </label>
+            {% endfor %}
         </div>
-    {% endfor %}
+    </details>
 
-    <h3>Non-standard fields</h3>
-    {% for item in reference.fields["non_standard"] %}
-        <div>
-            <label name="{{item}}" for="{{item}}">
-                {{item}}:
+    <details>
+        <summary>Non-standard fields</summary>
+        <div class="input-grid">
+            {% for item in reference.fields["non_standard"] %}
+            <label for="{{item}}">
+                    {{item}}:
+                </label>
                 <input name="{{item}}" id="{{item}}">
-            </label>
+            {% endfor %}
         </div>
-    {% endfor %}
+    </details>
     <input type="hidden" name="type" value="{{reference.type}}">
 
     <button>Add a reference</button>

@@ -1,24 +1,23 @@
 <div>
     {% if refs|length == 0 %}
     <h3>No references have been added yet</h3>
-    {% elif refs | length > 0 %}
+    {% else %}
       <form>
-        <ul>
+        <div>
         {% for item in refs %}
-          <li>
-            <input type="hidden" value="{{ item.info }}">
             <input type="radio" name="id" value="{{ item.info.id }}" required>
-              {% for col in item.info.items() %}
-                {% if item.id != "viite_id" %}
-                  <b>{{col[0]}}: </b> <i>{{col[1]}}</i>
-                {% endif %}
-              {% endfor %}
-
-          </li>
+                {% for col in item.info.items() %}
+                    {% if col[0] != "viite_id" %}
+                        <b>{{col[0]}}: </b> <i>{{col[1]}}</i>
+                    {% endif %}
+                {% endfor %}
         {% endfor %}
-        </ul>
-        <button type="submit" formaction="/edit" formmethod="get">Edit selected</button>
-        <button type="submit" formaction="/delete" formmethod="post">Delete selected</button>
+        </div>
+
+        <div class="edit-delete">
+            <button type="submit" formaction="/edit" formmethod="get">Edit selected</button>
+            <button type="submit" formaction="/delete" formmethod="post">Delete selected</button>
+        </div>
       </form>
     {% endif %}
 </div>

@@ -1,0 +1,98 @@
+:root {
+    --background: #fff;
+    --text: #000;
+    --link: #ff99d8;
+    --button-border: #fff;
+    --border: 2px solid var(--text)
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: ui-monospace, "SF Mono", "Courier New", monospace;
+    font-size: 1rem;           
+    line-height: 1.65;
+    margin: 22px;             
+}
+
+h1, h2, h3, summary {
+    color: var(--link);
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 1.5rem 0 0.5rem;
+}
+
+input, textarea {
+    border: none;
+    border-bottom: var(--border);
+    border-bottom-color: #d1bbc8;
+    font-family: ui-monospace, "SF Mono", "Courier New", monospace;
+    font-size: 1rem; 
+    line-height: 1.65;
+}
+
+button {
+    font: inherit;
+    border: var(--border);
+    border-radius: 0;
+    background: var(--background);
+    color: var(--text);
+    padding: 0.05rem 2.22em 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+button:hover, a:hover {
+    background: #ff99d8;
+    color: var(--background);
+    border: var(--button-border);
+}
+:focus-visible {
+    outline: none;
+    background-color: #ffedfa;
+}
+
+.selection {
+    margin-left: 40px;
+    display: block;
+}
+
+.edit-delete {
+    margin-left: 40px;
+    display: block;
+}
+.reference-form {
+    display: grid;
+    margin-left: 40px;
+    grid-template-columns: max-content 1fr;
+    gap: 0.75rem 1rem;
+    align-items: center;
+    max-width: 32rem;
+}
+
+.reference-form > h3 {
+    grid-column: 1 / -1;
+    margin: 1.25rem 0 0;   
+}
+
+.reference-form > button {
+    grid-column: 1 / -1;
+    justify-self: start;
+}
+
+.reference-form > details {
+    grid-column: 1 / -1;
+    gap: inherit;
+}
+
+.reference-form > details > summary {
+    grid-column: 1 / -1;               
+    cursor: pointer;
+    margin: 1.25rem 0 0;
+}
+
+.input-grid {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.75rem 1rem;
+}
