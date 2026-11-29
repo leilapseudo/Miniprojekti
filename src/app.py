@@ -1,5 +1,7 @@
 import re
-from flask import render_template, request, jsonify, redirect, abort
+from io import BytesIO
+from flask import render_template, request, jsonify, redirect, abort, send_file
+from bibtex import references_to_bibtex
 from entities.reference import ReferenceBuilder
 from db_helper import reset_db
 from config import app, test_env
@@ -16,6 +18,19 @@ def index():
     book_refs = reference_repository.get_books()
     book = ReferenceBuilder().build_reference(form_type)
     return render_template("index.html", reference = book, refs = book_refs)
+
+@app.route("/references/bibtex", methods=["GET"])
+def download_bibtex():
+    # Despite its name, get_books() returns all three supported reference types.
+    references = reference_repository.get_books()
+    bibtex_text = references_to_bibtex(references)
+    return send_file(
+        BytesIO(bibtex_text.encode("utf-8")),
+        mimetype="application/x-bibtex",
+        as_attachment=True,
+        download_name="references.bib",
+    )
+
 
 @app.route("/references", methods=["POST"])
 def new_reference():

@@ -4,6 +4,10 @@ body %}
 <h2>Miniprojekti app</h2>
 {% include "reference_form.html" %}
 
+<form action="{{ url_for('download_bibtex') }}" method="get">
+  <button type="submit">Download BibTeX file</button>
+</form>
+
 {% include "added_refs.html" %}
 
 {% endblock %}
