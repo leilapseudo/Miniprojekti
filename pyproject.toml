@@ -41,3 +41,14 @@ disable = [
     "missing-function-docstring",
     "too-few-public-methods",
 ]
+[tool.coverage.run]
+branch = true
+source = ["src"]
+omit = [
+    "src/index.py",
+    "src/config.py",
+    "src/app.py",
+    "src/unit_tests/*",
+    "src/user_story_tests/*",
+    "src/util.py"
+]
