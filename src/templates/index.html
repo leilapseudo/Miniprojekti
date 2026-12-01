@@ -4,6 +4,18 @@ body %}
 <h2>Miniprojekti app</h2>
 {% include "reference_form.html" %}
 
+<form action="{{ url_for('download_bibtex') }}" method="get">
+  <button type="submit">Download BibTeX file</button>
+</form>
+
+<form action="{{ url_for('index') }}" method="get" class="reference-search" role="search">
+  <label for="q">Search references</label>
+  <input type="search" id="q" name="q" value="{{ query }}">
+  <input type="hidden" name="choice" value="{{ reference.type }}">
+  <button type="submit">Search</button>
+  <a href="{{ url_for('index', choice=reference.type) }}">Clear search</a>
+</form>
+
 {% include "added_refs.html" %}
 
 {% endblock %}
