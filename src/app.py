@@ -16,7 +16,7 @@ def index():
         form_type = "book"
 
     query = request.args.get("q", "").strip()
-    references = reference_repository.get_books()
+    references = reference_repository.get_references()
     visible_refs = filter_references(references, query)
 
     return render_template(
@@ -28,8 +28,9 @@ def index():
 
 @app.route("/references/bibtex", methods=["GET"])
 def download_bibtex():
-    # Despite its name, get_books() returns all three supported reference types.
-    references = reference_repository.get_books()
+    # OLD Despite its name, get_books() returned all three supported reference types.
+    # renamed get_books() to get_references()
+    references = reference_repository.get_references()
     bibtex_text = references_to_bibtex(references)
     return send_file(
         BytesIO(bibtex_text.encode("utf-8")),
@@ -48,7 +49,7 @@ def new_reference():
 def update_reference(book_id):
     if request.method == "GET":
         print(request.args.to_dict())
-        reference = reference_repository.get_book(book_id)
+        reference = reference_repository.get_reference(book_id)
         print("RE", reference)
         if reference is None:
             abort(404)

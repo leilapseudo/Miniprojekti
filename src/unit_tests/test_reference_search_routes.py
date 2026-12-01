@@ -55,7 +55,7 @@ def application_client(monkeypatch):
             "booktitle": "Proceedings", "year": "2020",
         }),
     ]
-    monkeypatch.setattr(application.reference_repository, "get_books", lambda: references)
+    monkeypatch.setattr(application.reference_repository, "get_references", lambda: references)
     monkeypatch.setitem(application.app.config, "TESTING", True)
     return application.app.test_client()
 
@@ -120,7 +120,7 @@ def test_no_matches_has_a_distinct_message(client):
 
 def test_empty_database_has_the_original_message(client, monkeypatch):
     application = import_module("app")
-    monkeypatch.setattr(application.reference_repository, "get_books", lambda: [])
+    monkeypatch.setattr(application.reference_repository, "get_references", lambda: [])
     html = client.get("/").get_data(as_text=True)
     assert "No references has been added yet" in html
     assert "No references match your search." not in html

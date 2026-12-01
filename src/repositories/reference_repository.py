@@ -6,7 +6,7 @@ from .utils import validate_fields
 
 
 
-def get_books():
+def get_references():
     book_res = db.session.execute(text("SELECT * FROM refs INNER JOIN books ON refs.id = books.viite_id"))
     book_refs = book_res.fetchall()
     inproceedings_res = db.session.execute(text("SELECT * FROM refs INNER JOIN inproceedings ON refs.id = inproceedings.viite_id")).fetchall()
@@ -21,17 +21,17 @@ def get_books():
 
     return ref_objects
 
-def get_book(book_id):
+def get_reference(ref_id):
     res = db.session.execute(
         text("SELECT type FROM refs WHERE id = :id"),
-        {"id": book_id}
+        {"id": ref_id}
     )
     ref_type = res.fetchone()
     if ref_type:
         table = ReferenceBuilder().build_reference(ref_type=ref_type[0]).db_table
     else:
         table = None
-    res = db.session.execute(text(f"SELECT * FROM {table} WHERE {table}.viite_id = :id"), {"id": book_id})
+    res = db.session.execute(text(f"SELECT * FROM {table} WHERE {table}.viite_id = :id"), {"id": ref_id})
     return row_to_ref(res.fetchone(), ref_type[0])
 
 
@@ -41,9 +41,9 @@ def get_inproceedings():
 def get_articles():
     pass
 
-def get_references():
+def get_references_list_wrapped():
     list_of_all_refs = []
-    list_of_all_refs.append(get_books())
+    list_of_all_refs.append(get_references())
     return list_of_all_refs
 
 def add_reference(reference):
