@@ -1,5 +1,5 @@
 from app import app
-import db_helper as db_helper
+import db_helper
 
 if __name__ == "__main__":
     with app.app_context():
