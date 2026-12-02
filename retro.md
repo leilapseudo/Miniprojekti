@@ -18,6 +18,22 @@ Kommunikaatio on toiminut, Githubin hallinta on parantunut (backlogit, branch-ha
 
 Kehityskohdat seuraavaan sprinttiin: 
 
-Jatketaan kehitys- branchin ja omien branchien käyttöä, ja tehdään pienempiä mergejä, jolloin ei tapahdu merge-konflikteja.
-Kommunikoidaan Discordissa jos tehdään refaktorointia tai uusia toiminnallisuuksia.
-Oma-alotteisuutta backlogien päivityksessä ja ylläpidossa.
+1. Jatketaan kehitys- branchin ja omien branchien käyttöä, ja tehdään pienempiä mergejä, jolloin ei tapahdu merge-konflikteja.
+2. Kommunikoidaan Discordissa jos tehdään refaktorointia tai uusia toiminnallisuuksia.
+3. Oma-alotteisuutta backlogien päivityksessä ja ylläpidossa.
+
+
+## Kolmannen sprintin jälkeinen retrospektiivi
+
+ 
+Kolmannen sprintin jälkeen pidettiin retrospektiivi menneestä sprintistä. Pohdimme edellisen sprintin pohjalta mikä on toiminut ja missä on parannettavaa.
+
+Kommunikaatio on toiminut, ryhmäläiset ovat käyttäneet eri branchejä ja backlogit oli päivitetty.
+
+Kehityskohteita:
+
+1. Deadlineissa pysyminen. Nyt asioita on jäänyt viime tippaan. Deadline on edellinen ilta klo 23.00.
+2. Githubin hallintaa voisi parantaa, admin-oikeuksien antaminen on ollut haastavaa. On ollut paljon säätöä, ensi kerralla paremmin.
+3. Ei muuteta asioita viime hetkellä.
+
+Seuraavaksi valmistaudumme demoon ja viimeistelemme sovelluksen.
