@@ -1,3 +1,9 @@
+# User story #5: Viitteiden hakeminen avainsanalla
+# Hyväksymiskriteerit:
+# - Kun käyttäjä kirjoittaa avainsanan hakukenttään ja painaa hakupainiketta,
+#   viitteiden luettelo suodattuu kyseisen avainsanan perusteella.
+# - Jos avainsanaa vastaavaa viitettä ei löydy, järjestelmä ilmoittaa
+#   siitä käyttäjälle.
 *** Settings ***
 Resource  resource.robot
 Suite Setup  Open And Configure Browser

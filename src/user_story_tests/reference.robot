@@ -1,4 +1,15 @@
-
+# User story #6: Artikkeliviitteen lisääminen
+# Hyväksymiskriteerit:
+# - Käyttäjä voi avata artikkeliviitteen lisäyslomakkeen.
+# - Käyttäjä voi syöttää tekijän, otsikon, lehden nimen ja julkaisuvuoden.
+# - Kun käyttäjä lähettää kelvolliset tiedot, viite tallentuu tietokantaan.
+#
+# User story #7: Konferenssijulkaisuviitteen lisääminen
+# Hyväksymiskriteerit:
+# - Käyttäjä voi avata konferenssijulkaisuviitteen lisäyslomakkeen.
+# - Käyttäjä voi syöttää tekijän, otsikon, konferenssijulkaisun nimen
+#   ja julkaisuvuoden.
+# - Kun käyttäjä lähettää kelvolliset tiedot, viite tallentuu tietokantaan.
 *** Settings ***
 Resource  resource.robot
 Suite Setup  Open And Configure Browser
