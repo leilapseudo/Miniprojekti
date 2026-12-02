@@ -1,10 +1,10 @@
-CREATE TABLE refs (
+CREATE TABLE IF NOT EXISTS refs (
     id INTEGER PRIMARY KEY,
     citekey TEXT UNIQUE,
     type TEXT NOT NULL
    );
 
-CREATE TABLE books (
+CREATE TABLE IF NOT EXISTS books (
     viite_id INTEGER PRIMARY KEY REFERENCES refs(id) ON DELETE CASCADE,
     title TEXT NOT NULL,
     author TEXT NOT NULL,
@@ -21,7 +21,7 @@ CREATE TABLE books (
     isbn TEXT
 );
 
-CREATE TABLE inproceedings (
+CREATE TABLE IF NOT EXISTS inproceedings (
     -- on delete cascade poistaa automaattisesti viitatut child row't
     viite_id INTEGER PRIMARY KEY REFERENCES refs(id) ON DELETE CASCADE,
     author TEXT NOT NULL,
@@ -42,7 +42,7 @@ CREATE TABLE inproceedings (
     note TEXT
 );
 
-CREATE TABLE articles (
+CREATE TABLE IF NOT EXISTS articles (
     viite_id INTEGER PRIMARY KEY REFERENCES refs(id) ON DELETE CASCADE,
     author TEXT NOT NULL,
     title TEXT NOT NULL,

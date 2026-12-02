@@ -27,6 +27,20 @@ def test_setup_db_runs_the_schema(mock_db, _mock_tables):
     connection.close.assert_called_once()
 
 
+@patch("db_helper.tables")
+@patch("db_helper.db")
+def test_create_missing_tables_does_not_drop_anything(mock_db, mock_tables):
+    with patch("builtins.open", mock_open(read_data="CREATE TABLE IF NOT EXISTS x (id INTEGER);")):
+        db_helper.create_missing_tables()
+    mock_tables.assert_not_called()
+    mock_db.session.execute.assert_not_called()
+    connection = mock_db.engine.raw_connection.return_value
+    connection.cursor.return_value.executescript.assert_called_once_with(
+        "CREATE TABLE IF NOT EXISTS x (id INTEGER);"
+    )
+    connection.close.assert_called_once()
+
+
 @patch("db_helper.tables", return_value=["books", "refs"])
 @patch("db_helper.db")
 def test_setup_db_drops_existing_tables_first(mock_db, _mock_tables):

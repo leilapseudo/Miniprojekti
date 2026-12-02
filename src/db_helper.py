@@ -33,7 +33,15 @@ def setup_db():
         db.session.commit()
 
     print("Creating database")
+    create_missing_tables()
 
+
+def create_missing_tables():
+    """
+    Runs the schema without dropping anything.
+    Every statement is CREATE TABLE IF NOT EXISTS, so only missing tables are created
+    and existing data is kept.
+    """
     schema_path = os.path.join(os.path.dirname(__file__), 'schema.sql')
     with open(schema_path, 'r', encoding='utf-8') as f:
         schema_sql = f.read()
