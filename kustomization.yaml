@@ -21,7 +21,7 @@ configurations:
 
 images:
   - name: source-image
-    newName: ghcr.io/leilapseudoo/miniprojekti
+    newName: ghcr.io/leilapseudo/miniprojekti
     newTag: latest
 
 patches:
