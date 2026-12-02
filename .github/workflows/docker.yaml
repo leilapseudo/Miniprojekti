@@ -31,4 +31,4 @@ jobs:
         with:
           context: .
           push: true
-          tags: ghcr.io/leilapseudo/miniprojekti:latest
+          tags: ghcr.io/leilapseudoo/miniprojekti:latest
