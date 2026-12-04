@@ -9,6 +9,7 @@ class Reference:
         self.fields = {"required": self.required,
         "optional": self.optional, "non_standard": self.non_standard}
         self.info = ref_object
+        self.tags = []
         self.db_table = db_table
 
         if ref_object:

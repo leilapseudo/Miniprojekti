@@ -12,6 +12,9 @@
       <input type="text" name="{{ item }}" value="{{ reference.info[item] or '' }}">
     </label><br>
   {% endfor %}
+  <label for="tags">Tags (comma-separated):
+    <input type="text" name="tags" id="tags" value="{{ reference.tags|join(', ') }}">
+  </label><br>
   <input type="hidden" name="type" value="{{reference.type}}">
   <button type="submit">Save changes</button>
 </form>

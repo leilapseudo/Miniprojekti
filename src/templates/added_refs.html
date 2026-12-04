@@ -15,6 +15,9 @@
                         <b>{{col[0]}}: </b> <i>{{col[1]}}</i>
                     {% endif %}
                 {% endfor %}
+                {% if item.tags %}
+                    <b>Tags: </b><i>{{ item.tags|join(", ") }}</i>
+                {% endif %}
                 <br />
         {% endfor %}
         <br />
