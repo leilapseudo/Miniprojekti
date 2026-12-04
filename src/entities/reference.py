@@ -19,7 +19,7 @@ class Reference:
         return name_of_field in self.fields["required"]
 
     def set_fields(self, dict_with_fields_and_values):
-        for k, v in dict_with_fields_and_values:
+        for k, v in dict_with_fields_and_values.items():
             self.info[k] = v
 
     def set_id(self, ref_id):

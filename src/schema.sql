@@ -58,3 +58,10 @@ CREATE TABLE IF NOT EXISTS articles (
     eprint TEXT,
     note TEXT
 );
+
+CREATE TABLE IF NOT EXISTS tags (
+    id INTEGER PRIMARY KEY,
+    viite_id INTEGER NOT NULL REFERENCES refs(id) ON DELETE CASCADE,
+    name TEXT NOT NULL,
+    UNIQUE (viite_id, name)
+);
