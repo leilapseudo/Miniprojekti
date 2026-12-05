@@ -5,7 +5,7 @@ from entities.reference import ReferenceBuilder
 from db_helper import reset_db
 from config import app, test_env
 from repositories import reference_repository
-from reference_search import filter_references
+from reference_search import filter_references, filter_references_by_tag
 
 
 @app.route("/", methods=['GET', "POST"])
@@ -17,6 +17,7 @@ def index():
 
     query = request.args.get("q", "").strip()
     references = reference_repository.get_references()
+    available_tags = sorted({tag for reference in references for tag in reference.tags})
     visible_refs = filter_references(references, query)
 
     return render_template(
@@ -24,13 +25,17 @@ def index():
         reference=builder.build_reference(form_type),
         refs=visible_refs,
         query=query,
+        available_tags=available_tags,
     )
 
 @app.route("/references/bibtex", methods=["GET"])
 def download_bibtex():
-    # OLD Despite its name, get_books() returned all three supported reference types.
-    # renamed get_books() to get_references()
+    selected_tag = request.args.get("tag", "").strip()
     references = reference_repository.get_references()
+    references = filter_references_by_tag(references, selected_tag)
+    if selected_tag and not references:
+        abort(404, description="No references found for the selected tag.")
+
     bibtex_text = references_to_bibtex(references)
     return send_file(
         BytesIO(bibtex_text.encode("utf-8")),
