@@ -16,3 +16,11 @@ def filter_references(references, keyword):
             matches.append(reference)
 
     return matches
+
+
+def filter_references_by_tag(references, tag):
+    """Select an exact tag name; an empty selection keeps all references."""
+    if not tag:
+        return references
+
+    return [reference for reference in references if tag in reference.tags]

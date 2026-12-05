@@ -4,7 +4,14 @@ body %}
 <h2>Miniprojekti app</h2>
 {% include "reference_form.html" %}
 
-<form action="{{ url_for('download_bibtex') }}" method="get">
+<form action="{{ url_for('download_bibtex') }}" method="get" class="reference-export">
+  <label for="export-tag">Export by tag</label>
+  <select name="tag" id="export-tag">
+    <option value="">All references</option>
+    {% for tag in available_tags %}
+      <option value="{{ tag }}">{{ tag }}</option>
+    {% endfor %}
+  </select>
   <button type="submit">Download BibTeX file</button>
 </form>
 
