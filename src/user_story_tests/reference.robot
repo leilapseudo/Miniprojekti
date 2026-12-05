@@ -43,7 +43,7 @@ Add A Book
     Fill Text  input[name="issn"]  1234-5678
     Fill Text  input[name="isbn"]  978-0132350884
 
-    Click  text=Add a reference
+    Submit Manual Reference
     Get Text  .reference-list  contains  Clean Code
 
 Delete A Book
@@ -63,7 +63,7 @@ Delete A Book
     Fill Text  input[name="doi"]  10.1000/clean
     Fill Text  input[name="issn"]  1234-5678
     Fill Text  input[name="isbn"]  978-0132350884
-    Click  text=Add a reference
+    Submit Manual Reference
     Get Text  .reference-list  contains  Clean Code
     Click  .reference-list:has-text("Clean Code") >> input[type="radio"]
     Click  text=Delete selected
@@ -76,7 +76,7 @@ Edit A Book
     Fill Text  input[name="title"]  Clean Code
     Fill Text  input[name="publisher"]  Pearson
     Fill Text  input[name="year"]  2008
-    Click  text=Add a reference
+    Submit Manual Reference
     Click  .reference-list:has-text("Clean Code") >> input[type="radio"]
     Click  text=Edit selected
     Fill Text  input[name="author"]  muokattu
@@ -90,7 +90,7 @@ Add An Article
     Fill Text  input[name="title"]  Test Article
     Fill Text  input[name="journal"]  Test Journal
     Fill Text  input[name="year"]  2022
-    Click  text=Add a reference
+    Submit Manual Reference
     Get Text  .reference-list  contains  Test Article
 
 
@@ -101,7 +101,7 @@ Add A Conference Paper
     Fill Text  input[name="title"]  Test Conference Paper
     Fill Text  input[name="booktitle"]  Test Conference Proceedings
     Fill Text  input[name="year"]  2023
-    Click  text=Add a reference
+    Submit Manual Reference
     Get Text  .reference-list  contains  Test Conference Paper
 
 
@@ -112,7 +112,7 @@ Edit An Article
     Fill Text  input[name="title"]  Test Article
     Fill Text  input[name="journal"]  Test Journal
     Fill Text  input[name="year"]  2022
-    Click  text=Add a reference
+    Submit Manual Reference
     Click  .reference-list:has-text("Test Article") >> input[type="radio"]
     Click  text=Edit selected
     Fill Text  input[name="title"]  Updated Test Article
@@ -126,7 +126,7 @@ Delete An Article
     Fill Text  input[name="title"]  Test Article
     Fill Text  input[name="journal"]  Test Journal
     Fill Text  input[name="year"]  2022
-    Click  text=Add a reference
+    Submit Manual Reference
     Click  .reference-list:has-text("Test Article") >> input[type="radio"]
     Click  text=Delete selected
     Get Text  body  contains  NO REFERENCES HAS BEEN ADDED YET
@@ -138,7 +138,7 @@ Edit A Conference Paper
     Fill Text  input[name="title"]  Test Conference Paper
     Fill Text  input[name="booktitle"]  Test Conference Proceedings
     Fill Text  input[name="year"]  2023
-    Click  text=Add a reference
+    Submit Manual Reference
     Click  .reference-list:has-text("Test Conference Paper") >> input[type="radio"]
     Click  text=Edit selected
     Fill Text  input[name="title"]  Updated Conference Paper
@@ -152,7 +152,7 @@ Delete A Conference Paper
     Fill Text  input[name="title"]  Test Conference Paper
     Fill Text  input[name="booktitle"]  Test Conference Proceedings
     Fill Text  input[name="year"]  2023
-    Click  text=Add a reference
+    Submit Manual Reference
     Click  .reference-list:has-text("Test Conference Paper") >> input[type="radio"]
     Click  text=Delete selected
     Get Text  body  contains  NO REFERENCES HAS BEEN ADDED YET
