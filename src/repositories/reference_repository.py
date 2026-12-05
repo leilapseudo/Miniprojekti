@@ -62,7 +62,7 @@ def get_references_list_wrapped():
     list_of_all_refs.append(get_references())
     return list_of_all_refs
 
-def add_reference(reference):
+def add_reference_manual(reference):
     reference = request_to_ref(reference)
     query = text("INSERT INTO refs (type) VALUES (:type) ")
     query_res = db.session.execute(query, {"type": reference.type})
@@ -82,6 +82,9 @@ def add_reference(reference):
             [{"viite_id": last_id, "name": tag} for tag in reference.tags],
         )
     db.session.commit()
+
+def add_reference_doi(reference):
+    pass
 
 def update_book(book_id, reference):
     print("TYPE", reference)
@@ -117,8 +120,8 @@ def delete_book(book_id):
     db.session.execute(text("DELETE FROM refs WHERE id = :viite_id"), {"viite_id": book_id})
     db.session.commit()
 
-def request_to_ref(request_form_object):
-    req_as_dict = request_form_object.to_dict()
+def request_to_ref(request_form_object:dict):
+    req_as_dict = dict(request_form_object)
     print(req_as_dict)
     tags = parse_tags(req_as_dict.pop("tags", ""))
     ref_type = req_as_dict.pop("type")

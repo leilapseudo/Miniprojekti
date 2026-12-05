@@ -85,7 +85,7 @@ def test_get_references_list_wrapped(mock_get_references):
 def test_add_reference(mock_db):
     form = Mock()
     form.to_dict.return_value = {"type": "book", "title": "Testikirja"}
-    reference_repository.add_reference(form)
+    reference_repository.add_reference_manual(form)
     assert mock_db.session.execute.call_count == 2  # one row in refs, one in books
     mock_db.session.commit.assert_called_once()
 
@@ -100,7 +100,7 @@ def test_add_reference_with_tags(mock_db):
     }
     mock_db.session.execute.return_value.lastrowid = 7
 
-    reference_repository.add_reference(form)
+    reference_repository.add_reference_manual(form)
 
     assert mock_db.session.execute.call_count == 3
     assert mock_db.session.execute.call_args_list[-1].args[1] == [
@@ -115,7 +115,7 @@ def test_add_reference_with_unknown_field_is_not_saved(mock_db):
     form = Mock()
     form.to_dict.return_value = {"type": "book", "bogus": "x"}
     with pytest.raises(ValueError):
-        reference_repository.add_reference(form)
+        reference_repository.add_reference_manual(form)
     mock_db.session.commit.assert_not_called()
 
 

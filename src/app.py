@@ -6,6 +6,7 @@ from db_helper import reset_db
 from config import app, test_env
 from repositories import reference_repository
 from reference_search import filter_references
+from doi import get_reference_dict
 
 
 @app.route("/", methods=['GET', "POST"])
@@ -40,9 +41,16 @@ def download_bibtex():
     )
 
 
-@app.route("/references", methods=["POST"])
-def new_reference():
-    reference_repository.add_reference(request.form)
+@app.route("/references_doi", methods=["POST"])
+def new_reference_doi():
+    doi_url = request.form["doi_url"]
+    fields = get_reference_dict(doi_url)
+    reference_repository.add_reference_manual(fields)
+    return redirect("/")
+
+@app.route("/references_manual", methods=["POST"])
+def new_reference_manual():
+    reference_repository.add_reference_manual(request.form.to_dict())
     return redirect("/")
 
 @app.route("/references/<int:book_id>", methods=["GET", "POST"])
