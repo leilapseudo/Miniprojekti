@@ -52,7 +52,7 @@ def isolated_tag_database_client(monkeypatch):
              "year": "2020", "journal": "Journal", "tags": "C++, Ääkkönen, R&D"},
         ]
         for values in examples:
-            assert client.post("/references", data=values).status_code == 302
+            assert client.post("/references_manual", data=values).status_code == 302
         try:
             yield client, database
         finally:

@@ -69,7 +69,15 @@ def new_reference_doi():
 
 @app.route("/references_manual", methods=["POST"])
 def new_reference_manual():
-    reference_repository.add_reference_manual(request.form.to_dict())
+    form = request.form.to_dict()
+    try:
+        reference_repository.add_reference_manual(form)
+    except ValueError:
+        flash("Invalid reference data", "error")
+    except KeyError:
+        flash("Reference type is missing", "error")
+    else:
+        flash(f"Successfully added a reference of type {form['type']}", "success")
     return redirect("/")
 
 @app.route("/references/<int:book_id>", methods=["GET", "POST"])
