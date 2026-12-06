@@ -35,3 +35,14 @@ Submitting DOI Form Does Not Use Manual Fields
     Submit DOI Reference  ${DOI}
     Get Text  .reference-list  contains  ${DOI_TITLE}
     Get Text  .reference-list  not contains  Manual Only Title
+
+Added DOI Reference Can Be Edited
+    Go To  ${HOME_URL}
+    Submit DOI Reference  ${DOI}
+    Click  .reference-list:has-text("${DOI_TITLE}") >> input[type="radio"]
+    Click  text=Edit selected
+    Get Property  input[name="journal"]  value  ==  Nature
+    Fill Text  input[name="title"]  Updated DOI Title
+    Click  text=Save changes
+    Get Text  .reference-list  contains  Updated DOI Title
+    Get Text  .reference-list  not contains  ${DOI_TITLE}
