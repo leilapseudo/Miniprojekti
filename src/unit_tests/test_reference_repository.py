@@ -18,14 +18,13 @@ RowWithoutType = namedtuple("RowWithoutType", ["viite_id", "title"])
 #     reference_repository.add_reference(reference)
 
 def test_request_to_ref():
-    mock_request_form_object = Mock()
-    mock_request_form_object.to_dict.return_value = {
+    mock_request_form_dict = {
         "type": "book",
         "title": "Testikirja",
         "year": "2026",
         "tags": "  books, research, books, , ",
     }
-    result = reference_repository.request_to_ref(mock_request_form_object)
+    result = reference_repository.request_to_ref(mock_request_form_dict)
     assert result.type == "book"
     assert result.info["title"] == "Testikirja"
     assert result.info["year"] == "2026"
@@ -83,8 +82,7 @@ def test_get_references_list_wrapped(mock_get_references):
 
 @patch("repositories.reference_repository.db")
 def test_add_reference(mock_db):
-    form = Mock()
-    form.to_dict.return_value = {"type": "book", "title": "Testikirja"}
+    form = {"type": "book", "title": "Testikirja"}
     reference_repository.add_reference_manual(form)
     assert mock_db.session.execute.call_count == 2  # one row in refs, one in books
     mock_db.session.commit.assert_called_once()
@@ -92,8 +90,7 @@ def test_add_reference(mock_db):
 
 @patch("repositories.reference_repository.db")
 def test_add_reference_with_tags(mock_db):
-    form = Mock()
-    form.to_dict.return_value = {
+    form = {
         "type": "book",
         "title": "Testikirja",
         "tags": "books, research",
@@ -112,8 +109,7 @@ def test_add_reference_with_tags(mock_db):
 
 @patch("repositories.reference_repository.db")
 def test_add_reference_with_unknown_field_is_not_saved(mock_db):
-    form = Mock()
-    form.to_dict.return_value = {"type": "book", "bogus": "x"}
+    form = {"type": "book", "bogus": "x"}
     with pytest.raises(ValueError):
         reference_repository.add_reference_manual(form)
     mock_db.session.commit.assert_not_called()

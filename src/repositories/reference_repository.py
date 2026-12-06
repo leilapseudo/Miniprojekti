@@ -83,9 +83,6 @@ def add_reference_manual(reference):
         )
     db.session.commit()
 
-def add_reference_doi(reference):
-    pass
-
 def update_book(book_id, reference):
     print("TYPE", reference)
     tags_value = reference.pop("tags", None)
