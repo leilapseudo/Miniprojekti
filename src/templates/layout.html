@@ -8,6 +8,13 @@
     />
     <link rel="stylesheet" href="/static/style.css">
     <title>{% block title %}{% endblock %}</title>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="flash-messages">
+          {% for message in messages %}<p> Error: {{ message }}</p>{% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
   </head>
   <body>
     {% block body %}{% endblock %}

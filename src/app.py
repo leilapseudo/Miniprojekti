@@ -1,12 +1,12 @@
 from io import BytesIO
-from flask import render_template, request, jsonify, redirect, abort, send_file
+from flask import render_template, request, jsonify, redirect, abort, send_file, flash
 from bibtex import references_to_bibtex
 from entities.reference import ReferenceBuilder
 from db_helper import reset_db
 from config import app, test_env
 from repositories import reference_repository
 from reference_search import filter_references
-from doi import get_reference_dict
+from doi import get_doi_reference_dict
 
 
 @app.route("/", methods=['GET', "POST"])
@@ -44,8 +44,16 @@ def download_bibtex():
 @app.route("/references_doi", methods=["POST"])
 def new_reference_doi():
     doi_url = request.form["doi_url"]
-    fields = get_reference_dict(doi_url)
-    reference_repository.add_reference_manual(fields)
+    fields = get_doi_reference_dict(doi_url)
+    if fields == None:
+        flash("Invalid form of DOI")
+    else:
+        try:
+            reference_repository.add_reference_manual(fields)
+        except ValueError:
+            flash("Invalid reference data")
+        except KeyError:
+            flash("Reference type is missing")
     return redirect("/")
 
 @app.route("/references_manual", methods=["POST"])

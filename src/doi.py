@@ -1,4 +1,4 @@
-import flask
+from flask import flash
 import requests
 from pprint import pprint
 BASE_URL =  "https://api.crossref.org"
@@ -34,26 +34,29 @@ def define_type(crossref_type: str):
         return "book"
     return None     # unsupported type
 
-def get_reference_dict(doi) -> dict:
-    metadata_json = get_metadata_json(doi)
-    message = metadata_json["message"]
+def get_doi_reference_dict(doi) -> dict:
+    try:
+        metadata_json = get_metadata_json(doi)
+        message = metadata_json["message"]
 
-    date_parts = message.get("issued", {}).get("date-parts", [[]])[0]
+        date_parts = message.get("issued", {}).get("date-parts", [[]])[0]
 
-    result = doi_response_object(
-        type=define_type(message.get("type")),
-        author=" and ".join(
-            f"{a.get('family', '')}, {a.get('given', '')}" for a in message.get("author", [])
-        ),
-        title=message.get("title", [None])[0],
-        year=date_parts[0] if len(date_parts) > 0 else None,
-        volume=message.get("volume"),
-        pages=message.get("page"),
-        month=date_parts[1] if len(date_parts) > 1 else None,
-        note=None,
-        doi=message.get("DOI"),)
-    dictionary = vars(result)
-    return dictionary
+        result = doi_response_object(
+            type=define_type(message.get("type")),
+            author=" and ".join(
+                f"{a.get('family', '')}, {a.get('given', '')}" for a in message.get("author", [])
+            ),
+            title=message.get("title", [None])[0],
+            year=date_parts[0] if len(date_parts) > 0 else None,
+            volume=message.get("volume"),
+            pages=message.get("page"),
+            month=date_parts[1] if len(date_parts) > 1 else None,
+            note=None,
+            doi=message.get("DOI"),)
+        dictionary = vars(result)
+        return dictionary
+    except:
+        return None
     
 
 def get_dict_of_reference(doi):

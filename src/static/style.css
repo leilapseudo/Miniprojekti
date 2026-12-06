@@ -132,3 +132,10 @@ button:hover, a:hover {
         flex-basis: 100%;
     }
 }
+
+.flash-messages{
+    color: rgb(255, 255, 255);
+    font-weight: 500;
+    background-color: brown;
+    padding-left: 30px;
+}
