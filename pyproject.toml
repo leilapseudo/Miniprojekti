@@ -22,6 +22,7 @@ dev = [
     "robotframework-browser-batteries (>=20.5.0)",
     "pytest (>=8.4.2,<10.0.0)",
     "pylint>=4.1.4",
+    "coverage>=7.18.0",
 ]
 
 [tool.uv]
