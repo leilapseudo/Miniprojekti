@@ -78,7 +78,7 @@ Create Tag Export Test References
     Fill Text  input[name="booktitle"]  Proceedings
     Fill Text  input[name="year"]  2024
     Fill Text  input[name="tags"]  python, conferences
-    Click  text=Add a reference
+    Submit Manual Reference
     Add Tag Export Book  Other Book  python-testing
     Add Tag Export Article  Untagged Article  ${EMPTY}
 
@@ -91,7 +91,7 @@ Add Tag Export Book
     Fill Text  input[name="publisher"]  Publisher
     Fill Text  input[name="year"]  2026
     Fill Text  input[name="tags"]  ${tags}
-    Click  text=Add a reference
+    Submit Manual Reference
 
 Add Tag Export Article
     [Arguments]  ${title}  ${tags}
@@ -102,4 +102,4 @@ Add Tag Export Article
     Fill Text  input[name="journal"]  Journal
     Fill Text  input[name="year"]  2025
     Fill Text  input[name="tags"]  ${tags}
-    Click  text=Add a reference
+    Submit Manual Reference
