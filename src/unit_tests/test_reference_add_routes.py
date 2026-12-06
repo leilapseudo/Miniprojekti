@@ -11,6 +11,9 @@ DOI_FIELDS = {
     "journal": "Nature",
 }
 
+FORM = {"type": "article", "author": "Maija Malli", "title": "Test Article",
+        "journal": "Test Journal", "year": "2022"}
+
 
 @pytest.fixture(name="app_module")
 def application_module(monkeypatch):
@@ -87,7 +90,7 @@ def test_unsupported_type_flashes_the_error_and_does_not_save(
     ]
 
 
-def test_invalid_reference_data_flashes_error_and_no_success(
+def test_invalid_reference_data_flashes_error_for_doi(
         client, doi_lookup, add_reference):
     add_reference.side_effect = ValueError
 
@@ -98,7 +101,7 @@ def test_invalid_reference_data_flashes_error_and_no_success(
     assert flashed_messages(client) == [("error", "Invalid reference data")]
 
 
-def test_missing_reference_type_flashes_error_and_no_success(
+def test_missing_reference_type_flashes_error_for_doi(
         client, doi_lookup, add_reference):
     add_reference.side_effect = KeyError("type")
 
@@ -122,3 +125,34 @@ def test_flash_messages_are_shown_once_on_the_front_page(
     assert 'class="flash flash-error"' in first_page
     assert "Invalid DOI: asdasda" in first_page
     assert "Invalid DOI: asdasda" not in second_page
+
+
+def test_successful_add_saves_the_form_and_flashes_success(client, add_reference):
+    response = client.post("/references_manual", data=FORM)
+
+    assert response.status_code == 302
+    assert response.headers["Location"] == "/"
+    add_reference.assert_called_once_with(FORM)
+    assert flashed_messages(client) == [
+        ("success", "Successfully added a reference of type article")
+    ]
+
+
+def test_invalid_reference_data_flashes_error_for_manual_add(client, add_reference):
+    add_reference.side_effect = ValueError
+
+    response = client.post("/references_manual", data={**FORM, "bogus": "x"})
+
+    assert response.status_code == 302
+    assert response.headers["Location"] == "/"
+    assert flashed_messages(client) == [("error", "Invalid reference data")]
+
+
+def test_missing_reference_type_flashes_error_for_manual_add(client, add_reference):
+    add_reference.side_effect = KeyError("type")
+    form = {key: value for key, value in FORM.items() if key != "type"}
+
+    response = client.post("/references_manual", data=form)
+
+    assert response.status_code == 302
+    assert flashed_messages(client) == [("error", "Reference type is missing")]
