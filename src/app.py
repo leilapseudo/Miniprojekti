@@ -44,16 +44,21 @@ def download_bibtex():
 @app.route("/references_doi", methods=["POST"])
 def new_reference_doi():
     doi_url = request.form["doi_url"]
-    fields = get_doi_reference_dict(doi_url)
-    if fields == None:
-        flash("Invalid form of DOI")
+    try:
+        fields = get_doi_reference_dict(doi_url)
+        ref_type = fields["type"]
+    except ValueError as error:
+        flash(str(error), "error")
+        return redirect("/")
+
+    try:
+        reference_repository.add_reference_manual(fields)
+    except ValueError:
+        flash("Invalid reference data", "error")
+    except KeyError:
+        flash("Reference type is missing", "error")
     else:
-        try:
-            reference_repository.add_reference_manual(fields)
-        except ValueError:
-            flash("Invalid reference data")
-        except KeyError:
-            flash("Reference type is missing")
+        flash(f"Successfully added a reference of type {ref_type}", "success")
     return redirect("/")
 
 @app.route("/references_manual", methods=["POST"])

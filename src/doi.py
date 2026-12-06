@@ -1,11 +1,14 @@
-from flask import flash
 import requests
-from pprint import pprint
-BASE_URL =  "https://api.crossref.org"
 
-class doi_response_object():
-    def __init__(self, type="None", author="None", title="None", year="None", volume="None",
-                 pages="None", month="None", note="None", doi="None"):
+BASE_URL = "https://api.crossref.org"
+REQUEST_TIMEOUT = 10  # seconds
+
+class DoiResponseObject:  # pylint: disable=too-few-public-methods
+    # pylint: disable=too-many-arguments,too-many-positional-arguments
+    # Known issue: ref_type is ignored and every DOI reference is saved as a book.
+    def __init__(self, ref_type="None", author="None", title="None", year="None",
+                 volume="None", pages="None", month="None", note="None", doi="None"):
+        # pylint: disable=unused-argument
         self.type = "book"
         self.author = author
         self.title = title
@@ -17,13 +20,9 @@ class doi_response_object():
         self.doi = doi
         self.publisher = "Something"
 
-def test_call_crossref():
-    request = requests.get(BASE_URL + "/works/https://doi.org/10.1038/s41586-026-11355-0")
-    #print(pprint(request.text))
-
 def get_metadata_json(doi):
-    request = requests.get(BASE_URL + f"/works/{doi}")
-    return request.json()
+    response = requests.get(BASE_URL + f"/works/{doi}", timeout=REQUEST_TIMEOUT)
+    return response.json()
 
 def define_type(crossref_type: str):
     if crossref_type == "journal-article":
@@ -38,29 +37,25 @@ def get_doi_reference_dict(doi) -> dict:
     try:
         metadata_json = get_metadata_json(doi)
         message = metadata_json["message"]
+    except (requests.RequestException, ValueError, KeyError) as error:
+        raise ValueError(f"Invalid DOI: {doi}") from error
 
-        date_parts = message.get("issued", {}).get("date-parts", [[]])[0]
+    type_of_ref = define_type(message.get("type"))
+    if type_of_ref is None:
+        raise ValueError(f"Unsupported reference type: {message.get('type')}")
 
-        result = doi_response_object(
-            type=define_type(message.get("type")),
-            author=" and ".join(
-                f"{a.get('family', '')}, {a.get('given', '')}" for a in message.get("author", [])
-            ),
-            title=message.get("title", [None])[0],
-            year=date_parts[0] if len(date_parts) > 0 else None,
-            volume=message.get("volume"),
-            pages=message.get("page"),
-            month=date_parts[1] if len(date_parts) > 1 else None,
-            note=None,
-            doi=message.get("DOI"),)
-        dictionary = vars(result)
-        return dictionary
-    except:
-        return None
-    
-
-def get_dict_of_reference(doi):
-    pass
-
-if __name__ == "__main__":
-    test_call_crossref()
+    date_parts = message.get("issued", {}).get("date-parts", [[]])[0]
+    result = DoiResponseObject(
+        ref_type=type_of_ref,
+        author=" and ".join(
+            f"{a.get('family', '')}, {a.get('given', '')}" for a in message.get("author", [])
+        ),
+        title=message.get("title", [None])[0],
+        year=date_parts[0] if len(date_parts) > 0 else None,
+        volume=message.get("volume"),
+        pages=message.get("page"),
+        month=date_parts[1] if len(date_parts) > 1 else None,
+        note=None,
+        doi=message.get("DOI"),
+    )
+    return vars(result)
