@@ -13,9 +13,7 @@ Definition of done: *ennen pushia koodi toimii ja on testattu ei turhaa koodia p
 
 OKD-klusteri: [Linkki sovellukseen](https://route-ohjelmistotuotanto-lahiopetus-2026-24.ext.okd-cs-test-0.k8s.cs.helsinki.fi/)
 
-
 ## Testikattavuusraportti
 ![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)
 
-Testikattavuus on 100%.
-HTML-kattavuusraportti on saatavilla Github Actionsista.
+[**Katso testikattavuusraportti**](https://leilapseudo.github.io/Miniprojekti/)
