@@ -10,7 +10,7 @@ SCHEMA_PATH = Path(__file__).resolve().parents[1] / "schema.sql"
 
 
 @pytest.fixture
-def connection():
+def db_connection():
     conn = sqlite3.connect(":memory:")
     conn.execute("PRAGMA foreign_keys = ON")
     conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
@@ -18,20 +18,20 @@ def connection():
     conn.close()
 
 
-def column_names(connection, table):
+def column_names(db_connection, table):
     return {
         row[1]
-        for row in connection.execute(f"PRAGMA table_info({table})")
+        for row in db_connection.execute(f"PRAGMA table_info({table})")
     }
 
 
-def add_book(connection, title="Clean Code"):
-    cursor = connection.execute(
+def add_book(db_connection, title="Clean Code"):
+    cursor = db_connection.execute(
         "INSERT INTO refs (type) VALUES ('book')"
     )
     ref_id = cursor.lastrowid
 
-    connection.execute(
+    db_connection.execute(
         """
         INSERT INTO books (viite_id, title, author, year, publisher)
         VALUES (?, ?, ?, ?, ?)
@@ -41,8 +41,8 @@ def add_book(connection, title="Clean Code"):
     return ref_id
 
 
-def row_count(connection, table):
-    return connection.execute(
+def row_count(db_connection, table):
+    return db_connection.execute(
         f"SELECT COUNT(*) FROM {table}"
     ).fetchone()[0]
 
@@ -56,9 +56,9 @@ def row_count(connection, table):
     ],
 )
 def test_all_reference_fields_have_database_columns(
-    connection, reference_class, table
+    db_connection, reference_class, table
 ):
-    columns = column_names(connection, table)
+    columns = column_names(db_connection, table)
     missing = set(reference_class().get_all_fields()) - columns
 
     assert not missing
@@ -72,10 +72,10 @@ def test_all_reference_fields_have_database_columns(
         (Inproceedings, "inproceedings"),
     ],
 )
-def test_required_fields_are_not_null(connection, reference_class, table):
+def test_required_fields_are_not_null(db_connection, reference_class, table):
     not_null = {
         row[1]
-        for row in connection.execute(f"PRAGMA table_info({table})")
+        for row in db_connection.execute(f"PRAGMA table_info({table})")
         if row[3] == 1
     }
 
@@ -85,59 +85,59 @@ def test_required_fields_are_not_null(connection, reference_class, table):
     assert required_fields <= not_null
 
 
-def test_schema_can_be_executed_twice(connection):
-    add_book(connection)
+def test_schema_can_be_executed_twice(db_connection):
+    add_book(db_connection)
 
-    connection.executescript(
+    db_connection.executescript(
         SCHEMA_PATH.read_text(encoding="utf-8")
     )
 
-    assert row_count(connection, "refs") == 1
-    assert row_count(connection, "books") == 1
+    assert row_count(db_connection, "refs") == 1
+    assert row_count(db_connection, "books") == 1
 
 
-def test_deleting_reference_cascades_to_book_and_tags(connection):
-    ref_id = add_book(connection)
+def test_deleting_reference_cascades_to_book_and_tags(db_connection):
+    ref_id = add_book(db_connection)
 
-    connection.execute(
+    db_connection.execute(
         "INSERT INTO tags (viite_id, name) VALUES (?, 'python'), (?, 'testing')",
         (ref_id, ref_id),
     )
-    connection.execute(
+    db_connection.execute(
         "DELETE FROM refs WHERE id = ?",
         (ref_id,),
     )
 
-    assert row_count(connection, "books") == 0
-    assert row_count(connection, "tags") == 0
+    assert row_count(db_connection, "books") == 0
+    assert row_count(db_connection, "tags") == 0
 
 
-def test_duplicate_tag_for_same_reference_is_rejected(connection):
-    ref_id = add_book(connection)
+def test_duplicate_tag_for_same_reference_is_rejected(db_connection):
+    ref_id = add_book(db_connection)
 
-    connection.execute(
+    db_connection.execute(
         "INSERT INTO tags (viite_id, name) VALUES (?, 'python')",
         (ref_id,),
     )
 
     with pytest.raises(sqlite3.IntegrityError):
-        connection.execute(
+        db_connection.execute(
             "INSERT INTO tags (viite_id, name) VALUES (?, 'python')",
             (ref_id,),
         )
 
 
-def test_tag_can_be_used_by_different_references(connection):
-    first_id = add_book(connection, "First Book")
-    second_id = add_book(connection, "Second Book")
+def test_tag_can_be_used_by_different_references(db_connection):
+    first_id = add_book(db_connection, "First Book")
+    second_id = add_book(db_connection, "Second Book")
 
-    connection.execute(
+    db_connection.execute(
         "INSERT INTO tags (viite_id, name) VALUES (?, 'python')",
         (first_id,),
     )
-    connection.execute(
+    db_connection.execute(
         "INSERT INTO tags (viite_id, name) VALUES (?, 'python')",
         (second_id,),
     )
 
-    assert row_count(connection, "tags") == 2
+    assert row_count(db_connection, "tags") == 2
