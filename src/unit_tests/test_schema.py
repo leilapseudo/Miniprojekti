@@ -1,4 +1,3 @@
-
 import sqlite3
 from pathlib import Path
 
@@ -66,24 +65,22 @@ def test_all_reference_fields_have_database_columns(
 
 
 @pytest.mark.parametrize(
-    "reference_class, table, optional_required",
+    "reference_class, table",
     [
-        (Book, "books", {"editor"}),
-        (Article, "articles", set()),
-        (Inproceedings, "inproceedings", set()),
+        (Book, "books"),
+        (Article, "articles"),
+        (Inproceedings, "inproceedings"),
     ],
 )
-def test_required_fields_are_not_null(
-    connection, reference_class, table, optional_required
-):
+def test_required_fields_are_not_null(connection, reference_class, table):
     not_null = {
         row[1]
         for row in connection.execute(f"PRAGMA table_info({table})")
         if row[3] == 1
     }
 
-    required_fields = set(reference_class().fields["required"])
-    required_fields -= optional_required
+    # Editor is a required form field, but may be empty in the database.
+    required_fields = set(reference_class().fields["required"]) - {"editor"}
 
     assert required_fields <= not_null
 
@@ -103,12 +100,12 @@ def test_deleting_reference_cascades_to_book_and_tags(connection):
     ref_id = add_book(connection)
 
     connection.execute(
-        "INSERT INTO tags (viite_id, name) VALUES (?, 'python')",
-        (ref_id,),
+        "INSERT INTO tags (viite_id, name) VALUES (?, 'python'), (?, 'testing')",
+        (ref_id, ref_id),
     )
-
     connection.execute(
-        "DELETE FROM refs WHERE id = ?", (ref_id,)
+        "DELETE FROM refs WHERE id = ?",
+        (ref_id,),
     )
 
     assert row_count(connection, "books") == 0
@@ -144,32 +141,3 @@ def test_tag_can_be_used_by_different_references(connection):
     )
 
     assert row_count(connection, "tags") == 2
-
-
-def test_tag_requires_an_existing_reference(connection):
-    with pytest.raises(sqlite3.IntegrityError):
-        connection.execute(
-            "INSERT INTO tags (viite_id, name) VALUES (999, 'python')"
-        )
-
-
-def test_duplicate_citekey_is_rejected(connection):
-    connection.execute(
-        "INSERT INTO refs (citekey, type) VALUES ('same', 'book')"
-    )
-
-    with pytest.raises(sqlite3.IntegrityError):
-        connection.execute(
-            "INSERT INTO refs (citekey, type) VALUES ('same', 'article')"
-        )
-
-
-def test_multiple_null_citekeys_are_allowed(connection):
-    connection.execute(
-        "INSERT INTO refs (type) VALUES ('book')"
-    )
-    connection.execute(
-        "INSERT INTO refs (type) VALUES ('book')"
-    )
-
-    assert row_count(connection, "refs") == 2

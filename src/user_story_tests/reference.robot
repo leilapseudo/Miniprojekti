@@ -67,7 +67,7 @@ Delete A Book
     Get Text  .reference-list  contains  Clean Code
     Click  .reference-list:has-text("Clean Code") >> input[type="radio"]
     Handle Future Dialogs  action=accept
-    Click  text=Delete selected
+    Delete Selected Reference
     Get Text  body  contains  NO REFERENCES HAS BEEN ADDED YET
 
 Edit A Book
@@ -130,7 +130,7 @@ Delete An Article
     Submit Manual Reference
     Click  .reference-list:has-text("Test Article") >> input[type="radio"]
     Handle Future Dialogs  action=accept
-    Click  text=Delete selected
+    Delete Selected Reference
     Get Text  body  contains  NO REFERENCES HAS BEEN ADDED YET
 
 Edit A Conference Paper
@@ -157,5 +157,5 @@ Delete A Conference Paper
     Submit Manual Reference
     Click  .reference-list:has-text("Test Conference Paper") >> input[type="radio"]
     Handle Future Dialogs  action=accept
-    Click  text=Delete selected
+    Delete Selected Reference
     Get Text  body  contains  NO REFERENCES HAS BEEN ADDED YET
