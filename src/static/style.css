@@ -126,34 +126,36 @@ button:hover, a:hover {
 }
 
 .radio input {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #111;
+  background: #fdfaf4;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
 }
 
-.radio-visual {
-    flex-shrink: 0;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    border: 2px solid #111;
-    background: #fdfaf4;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.radio input::before {
+  content: "";
+  width: 60%;
+  height: 60%;
+  border-radius: 50%;
+  background: var(--text);
+  transform: scale(0);
 }
 
-
-.radio-dot {
-    width: 60%;
-    height: 60%;
-    border-radius: 50%;
-    background: var(--text);
-    transform: scale(0);
+.radio input:checked::before {
+  transform: scale(1);
 }
 
-.radio input:checked + .radio-visual .radio-dot {
-    transform: scale(1);
+.radio input:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
 }
 
 .reference-search {

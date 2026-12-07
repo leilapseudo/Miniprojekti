@@ -1,7 +1,7 @@
 <div>
     {% if refs|length == 0 %}
       {% if query %}
-        <h3>No references match your search</h3>
+        <h3>No references match your search.</h3>
       {% else %}
         <h3>No references has been added yet</h3>
       {% endif %}
@@ -11,12 +11,9 @@
         {% for item in refs %}
             <label class="radio" >
             <input type="radio" name="id" value="{{ item.info.id }}" required />
-                <div class="radio-visual">
-                    <div class="radio-dot"></div>
-                </div>
                 <span class="radio-text">
                     {% for col in item.info.items() %}
-                    {% if col[1] %}
+                    {% if col[1] and col[0] != "viite_id" %}
                         <b>{{col[0]}}: </b> <i>{{col[1]}}</i>
                     {% endif %}
                 {% endfor %}
