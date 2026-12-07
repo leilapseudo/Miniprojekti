@@ -1,5 +1,6 @@
 import sqlite3
 from pathlib import Path
+# pylint: disable=redefined-outer-name
 
 import pytest
 
@@ -7,7 +8,6 @@ from entities.reference import Article, Book, Inproceedings
 
 
 SCHEMA_PATH = Path(__file__).resolve().parents[1] / "schema.sql"
-
 
 @pytest.fixture
 def db_connection():
