@@ -1,5 +1,18 @@
 <div>
-  <h2>Add a source: {{reference.type}} </h2>
+  <hr>
+  <h2>Add a source through DOI: </h2>
+  <br>
+  <form method="post" class="reference-form" action="/references_doi">
+    <div class="input-grid">
+        <label for="doi_url"> URL with DOI:</label>
+        <input name="doi_url" id="doi_url" required>
+    </div>
+    <button>Add a reference</button>
+  </form>
+
+  <h2>OR</h2>
+
+  <h2>Add a source manually: {{reference.type}} </h2>
   <form action="/" class="selection" method="GET">
     <input type="hidden" name="q" value="{{ query }}">
     <button type="submit" name="choice"  value="book">Book</button>
@@ -7,7 +20,7 @@
     <button type="submit" name="choice"  value="inproceedings">Inproceedings</button>
   </form>
 
-  <form method="post" class="reference-form" action="/references">
+  <form method="post" class="reference-form" action="/references_manual">
 
     <h3>Mandatory fields</h3>
     <div class="input-grid">
@@ -42,6 +55,8 @@
             {% endfor %}
         </div>
     </details>
+    <label for="tags">Tags (comma-separated):</label>
+    <input name="tags" id="tags">
     <input type="hidden" name="type" value="{{reference.type}}">
 
     <button>Add a reference</button>

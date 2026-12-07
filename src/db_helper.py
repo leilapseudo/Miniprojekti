@@ -53,6 +53,6 @@ def create_missing_tables():
         raw.close()
 
 
-if __name__ == "__main__":
+if __name__ == "__main__":  # pragma: no cover
     with app.app_context():
         setup_db()

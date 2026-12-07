@@ -9,21 +9,34 @@
       <form>
         <div class="reference-list">
         {% for item in refs %}
-            <input type="radio" name="id" value="{{ item.info.id }}" required>
-                {% for col in item.info.items() %}
-                    {% if col[0] != "viite_id" %}
+            <label class="radio" >
+            <input type="radio" name="id" value="{{ item.info.id }}" required />
+                <span class="radio-text">
+                    {% for col in item.info.items() %}
+                    {% if col[1] and col[0] != "viite_id" %}
                         <b>{{col[0]}}: </b> <i>{{col[1]}}</i>
                     {% endif %}
                 {% endfor %}
-                <br />
+                {% if item.tags %}
+                    <b>Tags: </b><i>{{ item.tags|join(", ") }}</i>
+                {% endif %}
+                </span>
+            </label>
         {% endfor %}
         <br />
         </div>
 
-        <div class="edit-delete">
-            <button type="submit" formaction="/edit" formmethod="get">Edit selected</button>
-            <button type="submit" formaction="/delete" formmethod="post">Delete selected</button>
-        </div>
-      </form>
-    {% endif %}
+<div class="edit-delete">
+    <button type="submit" formaction="/edit" formmethod="get">
+        Edit selected
+    </button>
+
+    <button type="submit"
+            formaction="/delete"
+            formmethod="post"
+            onclick="return confirm('Are you sure you want to delete the selected reference?');">
+        Delete selected
+    </button>
 </div>
+</form>
+{% endif %}

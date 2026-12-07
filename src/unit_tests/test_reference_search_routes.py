@@ -79,13 +79,13 @@ def test_list_shows_only_matching_references(client, query, expected_ids):
 
 def test_search_query_does_not_select_the_reference_form(client):
     response = client.get("/", query_string={"q": "article"})
-    assert "Add a source: book" in response.get_data(as_text=True)
+    assert "Add a source manually: book" in response.get_data(as_text=True)
 
 
 def test_selected_type_and_query_are_kept_in_separate_get_forms(client):
     response = client.get("/", query_string={"q": "  clean  ", "choice": "article"})
     html = response.get_data(as_text=True)
-    assert "Add a source: article" in html
+    assert "Add a source manually: article" in html
     page = ParsedPage(html)
     search_form = next(form for form in page.forms if any(
         field.get("type") == "search" for field in form["inputs"]
@@ -97,7 +97,7 @@ def test_selected_type_and_query_are_kept_in_separate_get_forms(client):
                for field in search_form["inputs"])
     assert any(field.get("name") == "choice" and field.get("value") == "article"
                for field in search_form["inputs"])
-    type_form = page.forms[0]
+    type_form = page.forms[1]
     assert type_form["attributes"]["method"].lower() == "get"
     assert {"type": "hidden", "name": "q", "value": "clean"} in type_form["inputs"]
 
@@ -109,7 +109,7 @@ def test_clear_search_restores_all_references_and_keeps_form_type(client):
     assert parse_qs(urlsplit(clear_url).query) == {"choice": ["article"]}
     cleared = client.get(clear_url)
     assert ParsedPage(cleared.get_data(as_text=True)).reference_ids == ["10", "20", "30"]
-    assert "Add a source: article" in cleared.get_data(as_text=True)
+    assert "Add a source manually: article" in cleared.get_data(as_text=True)
 
 
 def test_no_matches_has_a_distinct_message(client):
@@ -128,7 +128,7 @@ def test_empty_database_has_the_original_message(client, monkeypatch):
 
 def test_invalid_form_type_falls_back_to_book(client):
     html = client.get("/", query_string={"choice": "invalid"}).get_data(as_text=True)
-    assert "Add a source: book" in html
+    assert "Add a source manually: book" in html
 
 
 def test_search_text_is_escaped_in_html(client):

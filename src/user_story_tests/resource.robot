@@ -21,3 +21,15 @@ Open And Configure Browser
 
 Reset References
     Go To  ${RESET_URL}
+
+Submit Manual Reference
+    Click  form[action="/references_manual"] >> button:has-text("Add a reference")
+
+Submit DOI Reference
+    [Arguments]  ${doi}
+    Fill Text  input[name="doi_url"]  ${doi}
+    Click With Options  form[action="/references_doi"] >> button:has-text("Add a reference")  noWaitAfter=True
+
+Delete Selected Reference
+    Handle Future Dialogs  action=accept
+    Click  text=Delete selected

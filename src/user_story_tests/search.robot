@@ -59,6 +59,7 @@ Filtered Reference Can Be Edited And Deleted
     Search For  Updated algorithms
     Get Element Count  .reference-list input[type="radio"]  ==  1
     Check Checkbox  input[type="radio"][name="id"]
+    Handle Future Dialogs  action=accept
     Click  text=Delete selected
     Search For  Updated algorithms
     Get Element Count  .reference-list input[type="radio"]  ==  0
@@ -81,16 +82,16 @@ Create Search Test References
     Fill Text  input[name="title"]  Clean Code
     Fill Text  input[name="publisher"]  Publisher
     Fill Text  input[name="year"]  2008
-    Click  text=Add a reference
+    Submit Manual Reference
     Click  button[name="choice"][value="article"]
     Fill Text  input[name="author"]  Ääkkönen, Maija
     Fill Text  input[name="title"]  Algorithms
     Fill Text  input[name="journal"]  Journal
     Fill Text  input[name="year"]  2020
-    Click  text=Add a reference
+    Submit Manual Reference
     Click  button[name="choice"][value="inproceedings"]
     Fill Text  input[name="author"]  Leena Test
     Fill Text  input[name="title"]  An article on search
     Fill Text  input[name="booktitle"]  Proceedings
     Fill Text  input[name="year"]  2020
-    Click  text=Add a reference
+    Submit Manual Reference

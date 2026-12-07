@@ -1,11 +1,13 @@
 from io import BytesIO
-from flask import render_template, request, jsonify, redirect, abort, send_file
+from flask import render_template, request, jsonify, redirect, abort, send_file, flash
 from bibtex import references_to_bibtex
 from entities.reference import ReferenceBuilder
 from db_helper import reset_db
 from config import app, test_env
 from repositories import reference_repository
-from reference_search import filter_references
+
+from reference_search import filter_references, filter_references_by_tag
+from doi import get_doi_reference_dict
 
 
 @app.route("/", methods=['GET', "POST"])
@@ -17,6 +19,7 @@ def index():
 
     query = request.args.get("q", "").strip()
     references = reference_repository.get_references()
+    available_tags = sorted({tag for reference in references for tag in reference.tags})
     visible_refs = filter_references(references, query)
 
     return render_template(
@@ -24,13 +27,17 @@ def index():
         reference=builder.build_reference(form_type),
         refs=visible_refs,
         query=query,
+        available_tags=available_tags,
     )
 
 @app.route("/references/bibtex", methods=["GET"])
 def download_bibtex():
-    # OLD Despite its name, get_books() returned all three supported reference types.
-    # renamed get_books() to get_references()
+    selected_tag = request.args.get("tag", "").strip()
     references = reference_repository.get_references()
+    references = filter_references_by_tag(references, selected_tag)
+    if selected_tag and not references:
+        abort(404, description="No references found for the selected tag.")
+
     bibtex_text = references_to_bibtex(references)
     return send_file(
         BytesIO(bibtex_text.encode("utf-8")),
@@ -40,9 +47,37 @@ def download_bibtex():
     )
 
 
-@app.route("/references", methods=["POST"])
-def new_reference():
-    reference_repository.add_reference(request.form)
+@app.route("/references_doi", methods=["POST"])
+def new_reference_doi():
+    doi_url = request.form["doi_url"]
+    try:
+        fields = get_doi_reference_dict(doi_url)
+        ref_type = fields["type"]
+    except ValueError as error:
+        flash(str(error), "error")
+        return redirect("/")
+
+    try:
+        reference_repository.add_reference_manual(fields)
+    except ValueError:
+        flash("Invalid reference data", "error")
+    except KeyError:
+        flash("Reference type is missing", "error")
+    else:
+        flash(f"Successfully added a reference of type {ref_type}", "success")
+    return redirect("/")
+
+@app.route("/references_manual", methods=["POST"])
+def new_reference_manual():
+    form = request.form.to_dict()
+    try:
+        reference_repository.add_reference_manual(form)
+    except ValueError:
+        flash("Invalid reference data", "error")
+    except KeyError:
+        flash("Reference type is missing", "error")
+    else:
+        flash(f"Successfully added a reference of type {form['type']}", "success")
     return redirect("/")
 
 @app.route("/references/<int:book_id>", methods=["GET", "POST"])
