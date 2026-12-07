@@ -28,4 +28,8 @@ Submit Manual Reference
 Submit DOI Reference
     [Arguments]  ${doi}
     Fill Text  input[name="doi_url"]  ${doi}
-    Click  form[action="/references_doi"] >> button:has-text("Add a reference")
+    Click With Options  form[action="/references_doi"] >> button:has-text("Add a reference")  noWaitAfter=True
+
+Delete Selected Reference
+    Handle Future Dialogs  action=accept
+    Click  text=Delete selected

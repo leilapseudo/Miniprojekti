@@ -1,4 +1,5 @@
 import requests
+import re
 
 BASE_URL = "https://api.crossref.org"
 REQUEST_TIMEOUT = 10  # seconds
@@ -19,6 +20,11 @@ def define_type(crossref_type: str):
     return None     # unsupported type
 
 def get_doi_reference_dict(doi) -> dict:
+    doi = doi.strip()
+
+    if not re.match(r"^10\.\d{4,9}/\S+$", doi):
+        raise ValueError(f"Invalid DOI: {doi}")
+
     try:
         message = get_metadata_json(doi)["message"]
     except (requests.RequestException, ValueError, KeyError) as error:

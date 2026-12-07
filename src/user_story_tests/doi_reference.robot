@@ -26,7 +26,7 @@ Added DOI Reference Can Be Deleted
     Go To  ${HOME_URL}
     Submit DOI Reference  ${DOI}
     Click  .reference-list:has-text("${DOI_TITLE}") >> input[type="radio"]
-    Click  text=Delete selected
+    Delete Selected Reference
     Get Text  body  contains  NO REFERENCES HAS BEEN ADDED YET
 
 Submitting DOI Form Does Not Use Manual Fields
