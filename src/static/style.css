@@ -98,7 +98,62 @@ button:hover, a:hover {
 }
 
 .reference-list {
+    background: #fffafd;
     margin-left: 40px;
+    margin-bottom: 20px;
+    border: 2px solid var(--text);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    position: relative;
+}
+
+.radio {
+    display: flex;
+    align-items: start;
+    gap: 0.8rem;
+    cursor: pointer;
+    position: relative;
+    padding: 0.3rem;
+    border-radius: 0.3rem;
+}
+
+.radio:hover {
+    background-color: rgba(255, 153, 216, 0.2);
+}
+
+.radio input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.radio-visual {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #111;
+    background: #fdfaf4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.radio-dot {
+    width: 60%;
+    height: 60%;
+    border-radius: 50%;
+    background: var(--text);
+    transform: scale(0);
+}
+
+.radio input:checked + .radio-visual .radio-dot {
+    transform: scale(1);
 }
 
 .reference-search {
