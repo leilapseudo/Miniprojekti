@@ -99,13 +99,13 @@ def test_several_authors_are_joined_with_and(crossref):
         {"family": "Chen", "given": "Tianqi"},
         {"family": "Guestrin", "given": "Carlos"},
     ]))
-    fields = doi.get_doi_reference_dict("some-doi")
+    fields = doi.get_doi_reference_dict("10.1234/some-doi")
     assert fields["author"] == "Chen, Tianqi and Guestrin, Carlos"
 
 
 def test_date_with_only_a_year_has_no_month(crossref):
     crossref(crossref_response(issued={"date-parts": [[2015]]}))
-    fields = doi.get_doi_reference_dict("some-doi")
+    fields = doi.get_doi_reference_dict("10.1234/some-doi")
     assert fields["year"] == 2015
     assert fields["month"] is None
 
@@ -148,13 +148,13 @@ def test_missing_required_field_raises_value_error(crossref, missing_key, expect
     del response["message"][missing_key]
     crossref(response)
     with pytest.raises(ValueError, match=f"DOI metadata is missing: .*{expected_text}"):
-        doi.get_doi_reference_dict("some-doi")
+        doi.get_doi_reference_dict("10.1234/some-doi")
 
 
 def test_empty_container_title_list_raises_value_error(crossref):
     crossref(crossref_response(**{"container-title": []}))
     with pytest.raises(ValueError, match="journal"):
-        doi.get_doi_reference_dict("some-doi")
+        doi.get_doi_reference_dict("10.1234/some-doi")
 
 
 # the network call itself
