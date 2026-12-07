@@ -59,6 +59,7 @@ Filtered Reference Can Be Edited And Deleted
     Search For  Updated algorithms
     Get Element Count  .reference-list input[type="radio"]  ==  1
     Check Checkbox  input[type="radio"][name="id"]
+    Handle Future Dialogs  action=accept
     Click  text=Delete selected
     Search For  Updated algorithms
     Get Element Count  .reference-list input[type="radio"]  ==  0

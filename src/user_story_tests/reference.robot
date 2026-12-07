@@ -66,6 +66,7 @@ Delete A Book
     Submit Manual Reference
     Get Text  .reference-list  contains  Clean Code
     Click  .reference-list:has-text("Clean Code") >> input[type="radio"]
+    Handle Future Dialogs  action=accept
     Click  text=Delete selected
     Get Text  body  contains  NO REFERENCES HAS BEEN ADDED YET
 
@@ -128,6 +129,7 @@ Delete An Article
     Fill Text  input[name="year"]  2022
     Submit Manual Reference
     Click  .reference-list:has-text("Test Article") >> input[type="radio"]
+    Handle Future Dialogs  action=accept
     Click  text=Delete selected
     Get Text  body  contains  NO REFERENCES HAS BEEN ADDED YET
 
@@ -154,5 +156,6 @@ Delete A Conference Paper
     Fill Text  input[name="year"]  2023
     Submit Manual Reference
     Click  .reference-list:has-text("Test Conference Paper") >> input[type="radio"]
+    Handle Future Dialogs  action=accept
     Click  text=Delete selected
     Get Text  body  contains  NO REFERENCES HAS BEEN ADDED YET
