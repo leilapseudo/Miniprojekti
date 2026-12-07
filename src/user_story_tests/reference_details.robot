@@ -1,3 +1,14 @@
+# User story #89: Tagien lisääminen viitteisiin
+# https://github.com/leilapseudo/Miniprojekti/issues/89
+#
+# Hyväksymiskriteerit:
+# - Käyttäjä voi lisätä viitteelle yhden tai useita tageja
+#   erottamalla ne pilkuilla.
+# - Tallennetut tagit näkyvät viitteen yhteydessä.
+# - Käyttäjä voi muokata ja poistaa viitteen tageja
+#   muokkauslomakkeella.
+# - Viitteen voi tallentaa myös ilman tageja.
+#
 # Lisäystä, tageja ja lomakkeen toimintaa koskevia lisätestejä.
 # Invalid DOI -testi toimii sekä verkkoyhteyden kanssa että ilman sitä:
 # virheellinen DOI antaa aina virheilmoituksen.

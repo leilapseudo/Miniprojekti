@@ -1,3 +1,13 @@
+# User story #88: Viitteen lisääminen DOI-tunnisteen perusteella
+# https://github.com/leilapseudo/Miniprojekti/issues/88
+#
+# Hyväksymiskriteerit:
+# - Käyttäjä voi lisätä viitteen syöttämällä pelkän DOI-tunnisteen.
+# - Sovellus hakee viitteen tiedot automaattisesti ja näyttää
+#   tallennetun viitteen listassa.
+# - Puuttuva tai virheellinen DOI estää viitteen lisäämisen
+#   ja aiheuttaa käyttäjälle virheilmoituksen.
+#
 # Viitteen lisääminen DOI:n avulla (Crossref API).
 # HUOM: nämä testit tekevät oikeita verkkopyyntöjä api.crossref.org:iin,
 # joten ne vaativat internet-yhteyden.

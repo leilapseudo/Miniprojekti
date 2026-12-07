@@ -1,3 +1,11 @@
+# User story #87: BibTeX-tiedoston generoiminen tagilla rajatuista viitteistä
+# https://github.com/leilapseudo/Miniprojekti/issues/87
+#
+# Hyväksymiskriteerit:
+# - Käyttäjä voi valita tagin ja käynnistää BibTeX-tiedoston lataamisen.
+# - Tiedosto sisältää kaikki valittuun tagiin kuuluvat viitteet
+#   BibTeX-muodossa.
+# - Ilman tagirajausta tiedosto sisältää kaikki tallennetut viitteet.
 *** Settings ***
 Resource  resource.robot
 Library  OperatingSystem
