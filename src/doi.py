@@ -1,5 +1,5 @@
-import requests
 import re
+import requests
 
 BASE_URL = "https://api.crossref.org"
 REQUEST_TIMEOUT = 10  # seconds
