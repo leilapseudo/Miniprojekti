@@ -1,3 +1,4 @@
+
 import json
 from unittest.mock import Mock
 
@@ -27,8 +28,10 @@ def crossref_response(**message):
 @pytest.fixture(name="crossref")
 def fake_crossref(monkeypatch):
     """Lets a test choose what Crossref returns, without any network access."""
+
     def set_response(response):
         monkeypatch.setattr(doi, "get_metadata_json", lambda _doi: response)
+
     return set_response
 
 
@@ -122,19 +125,17 @@ def test_unsupported_type_raises_value_error(crossref):
     requests.ConnectionError("no network"),
     requests.Timeout("too slow"),
     json.JSONDecodeError("not json", "Resource not found", 0),
+    ValueError("invalid response"),
+    KeyError("message"),
 ])
 def test_failed_lookup_raises_invalid_doi(monkeypatch, error):
     def failing_lookup(_doi):
         raise error
+
     monkeypatch.setattr(doi, "get_metadata_json", failing_lookup)
-    with pytest.raises(ValueError, match="Invalid DOI: asdasda"):
-        doi.get_doi_reference_dict("asdasda")
 
-
-def test_response_without_message_raises_invalid_doi(crossref):
-    crossref({"status": "failed"})
-    with pytest.raises(ValueError, match="Invalid DOI: asdasda"):
-        doi.get_doi_reference_dict("asdasda")
+    with pytest.raises(ValueError, match="Invalid DOI: 10.1234/some-doi"):
+        doi.get_doi_reference_dict("10.1234/some-doi")
 
 
 @pytest.mark.parametrize("missing_key, expected_text", [
@@ -168,3 +169,7 @@ def test_get_metadata_json_uses_a_timeout(monkeypatch):
     fake_get.assert_called_once_with(
         "https://api.crossref.org/works/10.1/x", timeout=doi.REQUEST_TIMEOUT
     )
+
+def test_invalid_doi_syntax_raises_value_error():
+    with pytest.raises(ValueError, match="Invalid DOI: asdasda"):
+        doi.get_doi_reference_dict("asdasda")

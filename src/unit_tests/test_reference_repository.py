@@ -161,3 +161,12 @@ def test_delete_book(mock_db):
     reference_repository.delete_book(9)
     assert mock_db.session.execute.call_count == 5  # tags, reference-type tables, refs
     mock_db.session.commit.assert_called_once()
+
+@patch("repositories.reference_repository.db")
+def test_get_reference_returns_none_when_reference_does_not_exist(mock_db):
+    mock_db.session.execute.return_value.fetchone.return_value = None
+
+    result = reference_repository.get_reference(999)
+
+    assert result is None
+    mock_db.session.execute.assert_called_once()

@@ -37,10 +37,13 @@ def get_reference(ref_id):
         {"id": ref_id}
     )
     ref_type = res.fetchone()
-    if ref_type:
-        table = ReferenceBuilder().build_reference(ref_type=ref_type[0]).db_table
-    else:
-        table = None
+
+    if not ref_type:
+        return None
+
+    table = ReferenceBuilder().build_reference(
+        ref_type=ref_type[0]
+    ).db_table
     res = db.session.execute(text(f"SELECT * FROM {table} WHERE {table}.viite_id = :id"), {"id": ref_id})
     reference = row_to_ref(res.fetchone(), ref_type[0])
     tag_rows = db.session.execute(
@@ -49,13 +52,6 @@ def get_reference(ref_id):
     ).fetchall()
     reference.tags = [row[0] for row in tag_rows]
     return reference
-
-
-def get_inproceedings():
-    pass
-
-def get_articles():
-    pass
 
 def get_references_list_wrapped():
     list_of_all_refs = []

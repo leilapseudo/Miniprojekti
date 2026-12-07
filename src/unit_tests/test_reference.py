@@ -77,3 +77,10 @@ def test_build_reference():
 
 def test_get_types():
     assert ReferenceBuilder().get_types() == ["book", "inproceedings", "article"]
+
+def test_set_fields():
+    book = Book(ref_object={})
+    book.set_fields({"title": "Clean Code", "year": 2008})
+
+    assert book.info["title"] == "Clean Code"
+    assert book.info["year"] == 2008
