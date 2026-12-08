@@ -18,5 +18,6 @@ OKD-klusteri: [Linkki sovellukseen](https://route-ohjelmistotuotanto-lahiopetus-
 
 [**Katso testikattavuusraportti**](https://leilapseudo.github.io/Miniprojekti/)
 
-##Raportti ryhmätyöstä
-https://app.notion.com/p/Raportti-Ohjelmistotuotannon-Miniprojektista-430ee4c1b62180f6886ee04a01b9c4d3?source=copy_link
+## Raportti ryhmätyöstä
+
+[Raportti ohjelmistotuotannon miniprojektista](https://app.notion.com/p/Raportti-Ohjelmistotuotannon-Miniprojektista-430ee4c1b62180f6886ee04a01b9c4d3?source=copy_link)
